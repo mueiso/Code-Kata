@@ -1,7 +1,6 @@
 import java.util.*;
 
 class Solution {
-    
     int[] parent, size, owner;
     int bucketCnt = 0;
 
@@ -20,7 +19,6 @@ class Solution {
     }
 
     public String[] solution(String s, String[] query) {
-        
         int n = s.length(), q = query.length;
         int maxB = 26 * (q + 2);
         parent = new int[maxB]; size = new int[maxB]; owner = new int[maxB];
@@ -144,9 +142,8 @@ class Solution {
         return owner[find(b)];
     }
 
-    /* runs의 P 인덱스 [l, r]를 버킷 nb로 덮어쓰기 (원래 버킷 크기 차감) */
+    // runs의 P 인덱스 [l, r]를 버킷 nb로 덮어쓰기 (원래 버킷 크기 차감)
     void assign(TreeMap<Integer, Integer> map, int l, int r, int nb, int total) {
-        
         split(map, l);
         if (r + 1 < total) split(map, r + 1);
         Integer k = map.ceilingKey(l);
@@ -161,9 +158,8 @@ class Solution {
         map.put(l, nb);
     }
 
-    /* pos에서 덩어리를 나눔 */
+    // pos에서 덩어리를 나눔
     void split(TreeMap<Integer, Integer> map, int pos) {
-        
         Map.Entry<Integer, Integer> e = map.floorEntry(pos);
         if (e.getKey() == pos) return;
         map.put(pos, e.getValue());
@@ -175,7 +171,6 @@ class Solution {
             int mid = (lo + hi) >>> 1;
             if (arr[mid] < v) lo = mid + 1; else hi = mid;
         }
-        
         return lo;
     }
 }
