@@ -43,7 +43,8 @@ class Solution {
     long[] gate(int a, int b, int N) {
         boolean[] inR = new boolean[n * m];
         int alpha = bfs(a, b, inR, null);
-        if (alpha == N - 1) return new long[]{alpha, INF};   // b가 단절점이 아님
+        // b가 단절점이 아님
+        if (alpha == N - 1) return new long[]{alpha, INF};
 
         int br = b / m, bc = b % m, cntIn = 0;
         for (int k = 0; k < 4; k++) {
@@ -52,7 +53,8 @@ class Solution {
         }
         if (cntIn >= 2) return new long[]{alpha, 1};
         for (int v = 0; v < n * m; v++)
-            if (inR[v] && degree(v) > 2) return new long[]{alpha, 1};   // a 쪽에서 비켜설 수 있음
+            // a 쪽에서 비켜설 수 있음
+            if (inR[v] && degree(v) > 2) return new long[]{alpha, 1};
 
         // b 쪽 일자 통로를 따라가며 갈림길 찾기
         int prev = -1, cur = b, dist = 0;
@@ -83,8 +85,10 @@ class Solution {
                 if (g[i][j] == 'o') { if (a == -1) a = i * m + j; else b = i * m + j; }
 
         int[] dist = new int[n * m];
-        int N = bfs(a, -1, new boolean[n * m], dist);    // 같은 영역의 칸 수
-        long Tmin = dist[b] + 1;                          // 최단 경로 칸 수
+        // 같은 영역의 칸 수
+        int N = bfs(a, -1, new boolean[n * m], dist);
+        // 최단 경로 칸 수
+        long Tmin = dist[b] + 1;
 
         long[] ga = gate(a, b, N), gb = gate(b, a, N);
         long aA = ga[0], bB = ga[1], aB = gb[0], bA = gb[1];
@@ -100,7 +104,8 @@ class Solution {
             if (h < bA) h2 = Math.min(h2, aB);
             if (h > aA) l2 = Math.max(l2, bB);
 
-            l1 = Math.max(l1, h); l2 = Math.max(l2, h);   // 몸통 ≥ 머리
+            // 몸통 ≥ 머리
+            l1 = Math.max(l1, h); l2 = Math.max(l2, h);
             boolean v1 = l1 <= h1, v2 = l2 <= h2;
             if (v1 && v2) {
                 long overlap = Math.max(0, Math.min(h1, h2) - Math.max(l1, l2) + 1);
