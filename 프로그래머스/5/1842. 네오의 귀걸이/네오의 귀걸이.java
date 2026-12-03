@@ -8,17 +8,22 @@ class Solution {
     long[] bit;
     int[] gStart, gSize;
 
-    void add(int g, int pos, long v) {          // pos: 0-indexed
+    // pos: 0-indexed
+    void add(int g, int pos, long v) {
         int base = gStart[g], sz = gSize[g];
         for (int i = pos + 1; i <= sz; i += i & -i) bit[base + i] = (bit[base + i] + v) % MOD;
     }
-    long sum(int g, int cnt) {                    // 앞 cnt개 합
+    // 앞 cnt개 합
+    long sum(int g, int cnt) {
+        
         int base = gStart[g];
         long r = 0;
         for (int i = cnt; i > 0; i -= i & -i) r += bit[base + i];
+        
         return r % MOD;
     }
-    void rangeAdd(int g, int l, int r, long v) {  // [l, r) 에 v 더하기 (차분 Fenwick)
+    // [l, r) 에 v 더하기 (차분 Fenwick)
+    void rangeAdd(int g, int l, int r, long v) {
         if (l >= r) return;
         add(g, l, v);
         if (r < gSize[g]) add(g, r, (MOD - v) % MOD);
@@ -26,14 +31,18 @@ class Solution {
 
     // 정렬 배열에서 v보다 작은 원소 개수
     static int lower(long[] a, int from, int to, long v) {
+        
         int lo = from, hi = to;
         while (lo < hi) { int mid = (lo + hi) >>> 1; if (a[mid] < v) lo = mid + 1; else hi = mid; }
+        
         return lo - from;
     }
     // v 이하 원소 개수
     static int upper(long[] a, int from, int to, long v) {
+        
         int lo = from, hi = to;
         while (lo < hi) { int mid = (lo + hi) >>> 1; if (a[mid] <= v) lo = mid + 1; else hi = mid; }
+        
         return lo - from;
     }
 
@@ -200,6 +209,7 @@ class Solution {
         int from = xStart[c], to = from + gSize[c];
         int l = upper(gx, from, to, lo), r = lower(gx, from, to, hi);
         if (l >= r) return 0;
+        
         return (sum(c, r) - sum(c, l) + MOD) % MOD;
     }
 }
